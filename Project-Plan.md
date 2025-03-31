@@ -74,8 +74,15 @@ Genome_Analysis/
 | Day| Checkpoint| 
 |----------|----------|
 | 28/03| Introductory seminar |
-| 01/04|  |
-| 01/04|  |
-| 01/04|  |
-| 01/04|  |
+| 01/04| Github Workshop |
+| 03/04| Project Plan deadline |
+| 07/04| Genome Assembly |
+| 25/04| Annotation|
+| 28/04|  Comparative genomics|
+| 02/05|  RNA trimming|
+| 09/05|  RNA mapping|
+| 14/05|  Read Counting|
+| 20/05|  DE Analysis|
+| 23/05|  GitHub Wiki|
+| 28/05|  Presentations|
 
