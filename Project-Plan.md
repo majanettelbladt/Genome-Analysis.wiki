@@ -15,4 +15,67 @@ Other goals of the project include gaining experience with bioinformatic tools a
 
 The research questions addressed in this project remain the same as in the reference study, and the expected outcome is to reach the same conclusion regarding the necessary genes for _E. Faecium_ growth in human serum.
 
+# Methods and software
+
+## Overview of software
+| Analysis| Software| Documentation |
+|----------|----------|----------|
+| Preprocessing (Short-reads)| Trimmomatic |<http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf>  |
+| Quality Control      | FastQC | <https://www.bioinformatics.babraham.ac.uk/projects/fastqc/>      |
+| DNA Assembly (Short + long-reads)     |    Spades    | <https://github.com/ablab/spades>      |
+| DNA Assembly (Long-reads)     |    Canu    | <https://canu.readthedocs.io/en/latest/tutorial.html>      |
+| DNA Assembly Evaluation    |    QUAST    | <https://quast.sourceforge.net/docs/manual.html>       |
+| DNA Assembly Evaluation    |    MUMmerplot    | <https://mummer.sourceforge.net/manual/#mummerplot>       |
+| DNA Assembly Annotation    |    Prokka    | <https://github.com/tseemann/prokka#invoking-prokka>       |
+| Syntety Comparison   |    BLASTn    | <https://www.ncbi.nlm.nih.gov/books/NBK279690/>       |
+| RNA Mapping    |    BWA    | <https://bio-bwa.sourceforge.net/bwa.shtml>       |
+| RNA Assembly Evaluation    |    BFCTools    | <https://samtools.github.io/bcftools/bcftools.html>       |
+| Read Counting   |    HTSeq    | <https://htseq.readthedocs.io/en/release_0.9.1/count.html#count>      |
+| DE Analysis   |    DESeq2    | <https://rdrr.io/bioc/DESeq2/man/>       |
+
+
+# Data
+The data used in this project is sourced from the Zhang et. al (2017) reference study, which is available on the UPPMAX HPC servers. The data have been downloaded, trimmed, and subsampled to some extent before the project began. 
+
+## Data Management
+The data will be managed using the following file structure as a template: 
+
+```bash
+Genome_Analysis/
+├── analyses
+│   ├── 01_preprocessing
+│   │   ├── trimming_software
+│   │   │   ├── conditionA.trim.fastq.gz -> ../../../data/trimmed_data/SRR00001.trimmed.fastq.gz
+│   │   │   └── conditionB.trim.fastq.gz -> ../../../data/trimmed_data/SRR00002.trimmed.fastq.gz
+│   │   ├── fastqc_raw
+│   │   │   └── fastqc_report.txt
+│   │   └── fastqc_trim
+│   │       └── fastqc_report.txt
+│   ├── 02_genome_assembly
+│   │   ├── assembly_softwareA_settingsX
+│   │   └── assembly_softwareB_settingsX
+│   └── 03_structural_annotation
+│       └── annotation_software_settingsX
+├── code
+│   ├── 0_gather_data.sh
+│   ├── 1_preprocessing.sh
+│   ├── 2_genome_assembly.sh
+│   └── 3_structural_annotation.sh
+└── data
+    ├── metadata
+    │   └── sample_information.csv
+    ├── raw_data
+    └── trimmed_data
+        ├── SRR00001.trimmed.fastq.gz
+        └── SRR00002.trimmed.fastq.gz
+```
+# Time Frame and checkpoints
+
+| Day| Checkpoint| 
+|----------|----------|
+| 28/03| Introductory seminar |
+| 01/04|  |
+| 01/04|  |
+| 01/04|  |
+| 01/04|  |
 
