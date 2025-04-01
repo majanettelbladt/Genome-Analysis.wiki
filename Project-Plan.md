@@ -34,8 +34,9 @@ The research questions addressed in this project remain the same as in the refer
 | DE Analysis   |    DESeq2    | <https://rdrr.io/bioc/DESeq2/man/>       |
 
 ## Workflow diagram
+<img src="https://private-user-images.githubusercontent.com/147269608/428984546-ae95e737-c42c-4e09-9c2c-3ca0ed6d7775.jpg?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3NDM1MDM3ODAsIm5iZiI6MTc0MzUwMzQ4MCwicGF0aCI6Ii8xNDcyNjk2MDgvNDI4OTg0NTQ2LWFlOTVlNzM3LWM0MmMtNGUwOS05YzJjLTNjYTBlZDZkNzc3NS5qcGc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjUwNDAxJTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI1MDQwMVQxMDMxMjBaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT03YjdjMTJkYWEzNTFiNjE0MmNkNWY3ZGQ1MjM0OTVhNTNkMTgyZDJkMDI3MDczZDlhYmRiZDc0NzYzNmYxZDI5JlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.qDDTaCso_oqE0fFcSVA2OP26a3nId33RRZPITUhdMXE" width="900">
 
-
+**Figure 1.** The figure shows the workflow diagram for the analysis part of the project, created using Miro (https://miro.com)
 
 # Data
 The data used in this project is sourced from the Zhang et. al (2017) reference study, which is available on the UPPMAX HPC servers. The data have been downloaded, trimmed, and subsampled to some extent before the project began. 
@@ -46,31 +47,18 @@ The data will be managed using the following file structure as a template:
 ```bash
 Genome_Analysis/
 ├── analyses
-│   ├── 01_preprocessing
-│   │   ├── trimming_software
-│   │   │   ├── conditionA.trim.fastq.gz -> ../../../data/trimmed_data/SRR00001.trimmed.fastq.gz
-│   │   │   └── conditionB.trim.fastq.gz -> ../../../data/trimmed_data/SRR00002.trimmed.fastq.gz
-│   │   ├── fastqc_raw
-│   │   │   └── fastqc_report.txt
-│   │   └── fastqc_trim
-│   │       └── fastqc_report.txt
-│   ├── 02_genome_assembly
-│   │   ├── assembly_softwareA_settingsX
-│   │   └── assembly_softwareB_settingsX
-│   └── 03_structural_annotation
-│       └── annotation_software_settingsX
+│   ├── 01_preprocessing
+│   ├── 02_genome_assembly
+│   └── 03_structural_annotation
 ├── code
-│   ├── 0_gather_data.sh
-│   ├── 1_preprocessing.sh
-│   ├── 2_genome_assembly.sh
-│   └── 3_structural_annotation.sh
-└── data
-    ├── metadata
-    │   └── sample_information.csv
-    ├── raw_data
-    └── trimmed_data
-        ├── SRR00001.trimmed.fastq.gz
-        └── SRR00002.trimmed.fastq.gz
+├── data
+│   ├── metadata
+│   ├── raw_data
+│   │   ├── genomics_data -> /proj/uppmax2025-3-3/Genome_Analysis/1_Zhang_2017/genomics_data/
+│   │   └── transcriptomics_data -> /proj/uppmax2025-3-3/Genome_Analysis/1_Zhang_2017/transcriptomics_data/
+│   └── trimmed_data
+├── folders_structure.txt
+└── README.md
 ```
 # Time Frame and checkpoints
 
