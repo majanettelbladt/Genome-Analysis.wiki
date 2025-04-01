@@ -4,7 +4,7 @@ The analysis in the present repository is part of the MSc course Genome Analysis
 This project is based on the reference study "_RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant Enterococcus Faecium during growth in human serum_" by Zhang et. al. (2017).
 
 ## Background
-_Enterococcus Faecium_ is a gram-positive bacterium found in the human gastrointestinal tract. However, _E. Faecium_ is resistant to multiple antibiotics, including vancomycin, and can cause bloodstream infections in hospitalised patients. The study of Zhang et. al. (2017) aimed to identify genes in _E. Faecium_ that are important for growth in human serum through transcriptome profiling (RNA-seq) and transposon mutant library sequencing (Tn-seq). The authors focused on gene expression in human serum compared to a rich medium. The researchers did a de novo genome assembly using PacBio, Illumina, and Nanopore reads for high accuracy. 
+_Enterococcus Faecium_ is a gram-positive bacterium found in the human gastrointestinal tract. However, _E. Faecium_ is resistant to multiple antibiotics, including vancomycin, and can cause bloodstream infections in hospitalised patients. The study of Zhang et. al. (2017) aimed to identify genes in _E. Faecium_ that are important for growth in human serum through transcriptome profiling (RNA-seq) and transposon mutant library sequencing (Tn-seq). The authors focused on gene expression in human serum compared to a rich medium. The researchers did a _de novo_ genome assembly using PacBio, Illumina, and Nanopore reads for high accuracy. 
 
 The result showed that 27.8% of the genes were expressed differently in serum compared to the rich medium. They identified 37 genes necessary for growth in human serum, specifically genes involved in nucleotide biosynthesis (_pyrK_2, pyrF, purD, purH_) and carbohydrate metabolism through the PTS system (_ptsL, manY_2, manZ_3_). 
 
@@ -32,6 +32,9 @@ The research questions addressed in this project remain the same as in the refer
 | RNA Assembly Evaluation    |    BFCTools    | <https://samtools.github.io/bcftools/bcftools.html>       |
 | Read Counting   |    HTSeq    | <https://htseq.readthedocs.io/en/release_0.9.1/count.html#count>      |
 | DE Analysis   |    DESeq2    | <https://rdrr.io/bioc/DESeq2/man/>       |
+
+## Workflow diagram
+
 
 
 # Data
