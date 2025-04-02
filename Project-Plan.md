@@ -48,6 +48,9 @@ The data will be managed using the following file structure as a template:
 Genome_Analysis/
 ├── analyses
 │   ├── 01_preprocessing
+│   │   ├── fastqc_raw
+│   │   ├── fastqc_trim
+│   │   └── trimming_software
 │   ├── 02_genome_assembly
 │   └── 03_structural_annotation
 ├── code
