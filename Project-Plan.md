@@ -77,3 +77,24 @@ Genome_Analysis/
 | 23/05|  GitHub Wiki|
 | 28/05|  Presentations|
 
+## Running times for analyses
+| Analysis| Software| Running time |
+|----------|----------|----------|
+|Reads Quality Control|FastQC|10 min|
+|Short reads preprocessing|Trimmomatic|50 min / file|
+|DNA Assembly (short + long reads)|Spades|2 h (1 core)|
+|DNA Assembly|Canu|4.5 h (1 core)|
+|Assembly Evaluation|Quast|15 min (1 core)|
+|Assembly Evaluation|MUMmerplot|5 min (1 core)|
+|Assembly Evaluation|BFCtools|90 min (1 core)|
+|Annotation|Prokka|5 min (1 core)|
+|Aligner (paired-end reads)|BWA|30 min (1 core)|
+|Aligner (single reads)|BWA|15 min (1 core)|
+|Differential Expression (paired-end reads)|HTSeq|2-7h (1 core)|
+|Differential Expression (single reads)|HTSeq|10 min (1 core)|
+|Differential Expression |DESeq2 (R library)|Variable|
+
+
+
+
+
