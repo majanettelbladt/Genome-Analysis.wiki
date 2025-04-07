@@ -29,7 +29,7 @@ The research questions addressed in this project remain the same as in the refer
 | DNA Assembly Annotation    |    Prokka    | <https://github.com/tseemann/prokka#invoking-prokka>       |
 | Syntety Comparison   |    BLASTn    | <https://www.ncbi.nlm.nih.gov/books/NBK279690/>       |
 | RNA Mapping    |    BWA    | <https://bio-bwa.sourceforge.net/bwa.shtml>       |
-| RNA Assembly Evaluation    |    BFCTools    | <https://samtools.github.io/bcftools/bcftools.html>       |
+| BAM sorting & indexing    |    SAMtools    | <https://www.htslib.org/doc/samtools.html>       |
 | Read Counting   |    HTSeq    | <https://htseq.readthedocs.io/en/release_0.9.1/count.html#count>      |
 | DE Analysis   |    DESeq2    | <https://rdrr.io/bioc/DESeq2/man/>       |
 
@@ -89,7 +89,6 @@ Genome_Analysis/
 |DNA Assembly|Canu|4.5 h (1 core)|
 |Assembly Evaluation|Quast|15 min (1 core)|
 |Assembly Evaluation|MUMmerplot|5 min (1 core)|
-|Assembly Evaluation|BFCtools|90 min (1 core)|
 |Annotation|Prokka|5 min (1 core)|
 |Aligner (paired-end reads)|BWA|30 min (1 core)|
 |Aligner (single reads)|BWA|15 min (1 core)|
