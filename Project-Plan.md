@@ -27,7 +27,7 @@ The research questions addressed in this project remain the same as in the refer
 | DNA Assembly Evaluation    |    QUAST    | <https://quast.sourceforge.net/docs/manual.html>       |
 | DNA Assembly Evaluation    |    MUMmerplot    | <https://mummer.sourceforge.net/manual/#mummerplot>       |
 | DNA Assembly Annotation    |    Prokka    | <https://github.com/tseemann/prokka#invoking-prokka>       |
-| Syntety Comparison   |    BLASTn    | <https://www.ncbi.nlm.nih.gov/books/NBK279690/>       |
+| Syntety Comparison   |    ACT    |   <https://www.sanger.ac.uk/tool/artemis-comparison-tool-act>   |
 | RNA Mapping    |    BWA    | <https://bio-bwa.sourceforge.net/bwa.shtml>       |
 | BAM sorting & indexing    |    SAMtools    | <https://www.htslib.org/doc/samtools.html>       |
 | Read Counting   |    HTSeq    | <https://htseq.readthedocs.io/en/release_0.9.1/count.html#count>      |
