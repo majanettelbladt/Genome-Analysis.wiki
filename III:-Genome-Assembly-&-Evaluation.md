@@ -23,7 +23,7 @@ QUAST was run on a working node in the UPPMAX cluster Snowy by loading Quast ver
 
 `python /sw/bioinfo/quast/5.0.2/snowy/bin/quast.py pacbio_assembly.contigs.fasta -o quast_output`
 
-The output file `report.pfd` lists the result of the quality evaluation. Based on the results, the assembly consist of 9 contigs, each longer than 10,000 bp. The total length is 3.1 Mb, which is the expected size of the genome of _E. Faecium_.  The largest contig is 2,763,567 bp, which implies a well-performed assembly since one contig covers not only 50% but even 75% of the genome. Overall, these statistics suggest a good genome assembly. 
+The output file `pacbio_assembly_report.pdf` lists the result of the quality evaluation. Based on the results, the assembly consist of 9 contigs, each longer than 10,000 bp. The total length is 3.1 Mb, which is the expected size of the genome of _E. Faecium_.  The largest contig is 2,763,567 bp, which implies a well-performed assembly since one contig covers not only 50% but even 75% of the genome. Overall, these statistics suggest a good genome assembly. 
 
 ## Assembly Evaluation using MUMmerplot (Extra Analysis)
 As an additional evaluation, MUMmerplot was used for aligning the PacBio assembly to a complete reference genome. The analysis provides an alignment dot-plot comparing the assemblies and helps to visually inspect how well the _de novo_ assembly aligns with a reference genome. 
@@ -33,10 +33,7 @@ The reference genome used was downloaded from NCBI using the following commands:
 gunzip GCF_001750885.1_ASM175088v1_genomic.fna.gz
 mv GCF_001750885.1_ASM175088v1_genomic.fna reference_E745.fasta`
 
-MUMmerplot was executed on UPPMAX's Snowy cluster with the following key parameters: 
-* **nucmer**: Aligns the assembled contigs to the reference genome 
-* **mummerplot --png --fat --layout**:  Generates a visual alignment PNG plot. 
-
+MUMmerplot was executed using the following script: `mummerplot_pacbio_vs_ref.sh`
 
 ## Hybrid Assembly using SPAdes (Extra Analysis)
 As an extra analysis, a hybrid _de novo_ assembly using SPAdes was performed. SPAdes assembles short reads and then scaffolds them together using longer reads such as Nanopore or PacBio reads. 
@@ -46,7 +43,7 @@ The hybrid assembly provides a high-quality assembly combining the strengths of 
 The batch script for the SPAdes hybrid assembly can be found here: `spades_nanopore_illumina_assembly_script.sh.`
 
 ## QUAST Evaluation of SPAdes Hybrid Assembly
-A QUAST Evaluation of the SPAdes hybrid assembly was performed in the same way as for the PacBio assembly. The output file `report.pdf` lists the result of the quality evaluation. The hybrid assembly consist of 108 contigs, with 16 contigs larger than 1000 bp and 7 over 50,000 bp. The largest contig is 1,184,553 bp, and the total assembly length is 3,130,588 bp. The N50 value is 842,521 bp, and the L50 value is 2, indicating a relatively high level of continuity.
+A QUAST Evaluation of the SPAdes hybrid assembly was performed in the same way as for the PacBio assembly. The output file `hybrid_assembly_report.pdf` lists the result of the quality evaluation. The hybrid assembly consist of 108 contigs, with 16 contigs larger than 1000 bp and 7 over 50,000 bp. The largest contig is 1,184,553 bp, and the total assembly length is 3,130,588 bp. The N50 value is 842,521 bp, and the L50 value is 2, indicating a relatively high level of continuity.
 
 ### Comparison of quality between PacBio and hybrid assembly
 Overall, the hybrid assembly has an acceptable quality. However, in comparison to the PacBio assembly, the hybrid assembly has a greater number of contigs with shorter contig lengths. The PacBio statistics suggest that the PacBio assembly is more continuous and less fragmented. As a result, the PacBio assembly will be used in further analyses. 
