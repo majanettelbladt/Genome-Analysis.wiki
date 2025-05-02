@@ -34,7 +34,8 @@ The research questions addressed in this project remain the same as in the refer
 | DE Analysis   |    DESeq2    | <https://rdrr.io/bioc/DESeq2/man/>       |
 
 ## Workflow diagram
-<img src="https://private-user-images.githubusercontent.com/147269608/428984546-ae95e737-c42c-4e09-9c2c-3ca0ed6d7775.jpg?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3NDM1MDM3ODAsIm5iZiI6MTc0MzUwMzQ4MCwicGF0aCI6Ii8xNDcyNjk2MDgvNDI4OTg0NTQ2LWFlOTVlNzM3LWM0MmMtNGUwOS05YzJjLTNjYTBlZDZkNzc3NS5qcGc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjUwNDAxJTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI1MDQwMVQxMDMxMjBaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT03YjdjMTJkYWEzNTFiNjE0MmNkNWY3ZGQ1MjM0OTVhNTNkMTgyZDJkMDI3MDczZDlhYmRiZDc0NzYzNmYxZDI5JlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.qDDTaCso_oqE0fFcSVA2OP26a3nId33RRZPITUhdMXE" width="900">
+<img src="https://github.com/majanettelbladt/Genome-Analysis/issues/3#issue-3035612301" width="900">
+![workflow](https://github.com/majanettelbladt/Genome-Analysis/issues/3#issue-3035612301)
 
 **Figure 1.** The figure shows the workflow diagram for the analysis part of the project, created using Miro (https://miro.com)
 
