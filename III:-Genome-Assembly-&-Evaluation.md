@@ -51,7 +51,7 @@ MUMmerplot was executed using the following script: [03_mummerplot_evaluation.sh
 The output from MUMmerplot is the following dot plot: 
 
 
-<img src="https://github.com/majanettelbladt/Genome-Analysis/blob/main/analyses/02_genome_assembly/01_pacbio/mummer_output/pacbio_vs_E745.png?raw=true" width="600">
+<img src="https://github.com/majanettelbladt/Genome-Analysis/blob/main/analyses/DNA_analyses/02_genome_assembly/01_pacbio/mummer_output/pacbio_vs_E745.png?raw=true" width="600">
 
 In the plot above, two clear red diagonals are present, implying that two large contigs from the PacBio assembly align well with the reference genome. The fact that both diagonals run in the same direction suggests that these sequences are in the same orientation as the reference genome. The blue dots represent small alignments, such as short fragments, small contigs, or repetitive elements.
 
