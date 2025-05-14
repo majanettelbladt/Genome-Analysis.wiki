@@ -15,7 +15,6 @@ The DE analysis was carried out using[DESeq2](https://rdrr.io/bioc/DESeq2/man/),
 
 Note: The following row in the R script:  `resLFC <- lfcShrink(dds, coef="condition_Serum_vs_BH", type="apeglm", lfcThreshold=1)` calculates log2 fols as log₂(expression in Serum / expression in BH). This 
 
-## Results
 
 Tables 1 and 2 list the most significantly differentially expressed genes and the products they form. The tables are derived from the output files from DESeq2:
 * [filtered_downregulated_annotations.txt](https://github.com/majanettelbladt/Genome-Analysis/blob/main/analyses/RNA_analyses/03_DE_analysis/02_DESeq2/filtered_downregulated_annotations.txt)
