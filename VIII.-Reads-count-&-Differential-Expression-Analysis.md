@@ -1,21 +1,23 @@
-Differential expression analysis (DE) is necessary in RNA-seq data analysis, allowing researchers to identify genes whose expression levels significantly differ between two or more conditions. In this study, DE analysis helps identify the genes in Enterococcus Faecium that are important for growth in human serum compared to a rich medium. The DE analysis in this project aims to examine whether the same or different insight in the gene expression can be found for  E. Faecium in human serum compared to the original study by Zhang et al. (2017). 
+Differential expression analysis (DE) is necessary in RNA-seq data analysis, allowing researchers to identify genes whose expression levels significantly differ between two or more conditions. In this study, DE analysis helps identify the genes in _Enterococcus Faecium_ that are important for growth in human serum compared to a rich medium. This analysis examines whether the insights regarding gene expression for 
+_E. Faecium_ in human serum is similar to the ones found in the original study by Zhang et al. (2017). 
 
-## Read counting using HTseq
-The first step in the DE analysis is to count the number of RNA-seq reads that belong to each gene in the genome. The BAM files containing our mapped reads are quantified to the GFF file containing our annotated genome generated from Prokka.
+## Reads count
+Before DE analysis, the number of RNA-seq reads that belong to each gene in the genome has to be determined. The reads counting was performed using the software [HTSeq](https://htseq.readthedocs.io/en/release_0.9.1/count.html#count). The necessary inputs for HTSeq are the BAM files containing our mapped reads and the GFF file containing our annotated genome generated from Prokka.
 
-Read counting is performed using the software HTSeq and the following script: 
+
+Read counting was performed on UPPMAX using the following SLURM scripts: 
 * [01_HTseq_BH.sh](https://github.com/majanettelbladt/Genome-Analysis/blob/main/code/06_DE_analysis/01_HTseq_BH.sh)
 * [02_HTseq_Serum.sh](https://github.com/majanettelbladt/Genome-Analysis/blob/main/code/06_DE_analysis/02_HTseq_Serum.sh)
 
-## DESeq2
-The following row in the script: 
-`resLFC <- lfcShrink(dds, coef="condition_Serum_vs_BH", type="apeglm", lfcThreshold=1)`
+## Differential Expression Analysis
+The DE analysis was carried out using[DESeq2](https://rdrr.io/bioc/DESeq2/man/), an R package. The DESeq2 package can normalize the counts, model the variation of expression levels, and identify the genes with significant differences in expression levels. The script also includes Log2 fold change shrinkage to get a better estimate with a corresponding MA plot for visualisation. Further on, a heatmap for visualizing the most significantly differently expressed genes was generated. The script for the differential analysis is written in R and can be viewed here: 
+* [03_DESeq2.R](https://github.com/majanettelbladt/Genome-Analysis/blob/main/code/06_DE_analysis/03_DESeq2.R)
 
-calculates log2 fols as `log₂(expression in Serum / expression in BH)`
+Note: The following row in the R script:  `resLFC <- lfcShrink(dds, coef="condition_Serum_vs_BH", type="apeglm", lfcThreshold=1)` calculates log2 fols as log₂(expression in Serum / expression in BH). This 
 
 ## Results
 
-The following tables list the most significantly differentially expressed genes and the products they form. The tables are derived from the output files from DESeq2:
+Tables 1 and 2 list the most significantly differentially expressed genes and the products they form. The tables are derived from the output files from DESeq2:
 * [filtered_downregulated_annotations.txt](https://github.com/majanettelbladt/Genome-Analysis/blob/main/analyses/RNA_analyses/03_DE_analysis/02_DESeq2/filtered_downregulated_annotations.txt)
 * [filtered_upregulated_annotations.txt](https://github.com/majanettelbladt/Genome-Analysis/blob/main/analyses/RNA_analyses/03_DE_analysis/02_DESeq2/filtered_upregulated_annotations.txt)
  
@@ -70,7 +72,7 @@ The following tables list the most significantly differentially expressed genes 
 | EFEADKAH_02946| ohrB_2| Organic hydroperoxide resistance protein OhrB     |
 
 ## Heatmap of differentially expressed genes
-For visualisation purposes, the most significant upregulated and downregulated genes are illustrated in a heatmap for comparison. Each row in the heatmap represents a gene ID, and each column represents a biological sample. The colors indicate the degree of gene expression, where blue represents downregulation and red indicates upregulation. 
+The most significant upregulated and downregulated genes are shown in the heatmap below. Each row in the heatmap represents a gene ID, and each column represents a biological sample. The colors indicate the degree of gene expression, where blue represents downregulation and red indicates upregulation.
 
 <img src="https://github.com/majanettelbladt/Genome-Analysis/blob/main/analyses/RNA_analyses/03_DE_analysis/02_DESeq2/Rplots-2.png?raw=true" alt="Heatmap" width="800"/>
 
@@ -80,7 +82,8 @@ The MAplot below visualizes the log2-difference of gene expression between rich 
 
 The X-axis of the plot illustrates the average logarithmic expression levels. Genes to the left have a lower expression, while those to the right have higher expression levels. The triangles represent the genes with greater fold changes than the y-scale of the plot reaches. These genes have been clipped from the plot, but represent the most significantly differentially expressed genes.  
 
+<img src="https://github.com/majanettelbladt/Genome-Analysis/blob/main/analyses/RNA_analyses/03_DE_analysis/02_DESeq2/Rplots-1.png?raw=true" alt="Heatmap" width="600"/>
 
-<img src="https://github.com/majanettelbladt/Genome-Analysis/blob/main/analyses/RNA_analyses/03_DE_analysis/02_DESeq2/Rplots-1.png?raw=true" alt="Heatmap" width="800"/>
+
 
 
