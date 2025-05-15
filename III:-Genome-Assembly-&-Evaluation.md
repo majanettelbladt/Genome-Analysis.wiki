@@ -50,9 +50,16 @@ MUMmerplot was executed using the following script: [03_mummerplot_evaluation.sh
 
 The output from MUMmerplot is the following dot plot: 
 
-
 <img src="https://github.com/majanettelbladt/Genome-Analysis/blob/main/analyses/DNA_analyses/02_genome_assembly/01_pacbio/mummer_output/pacbio_vs_E745.png?raw=true" width="600">
 
 In the plot above, two clear red diagonals are present, implying that two large contigs from the PacBio assembly align well with the reference genome. The fact that both diagonals run in the same direction suggests that these sequences are in the same orientation as the reference genome. The blue dots represent small alignments, such as short fragments, small contigs, or repetitive elements.
 
 In the upper right corner of the plot, a cluster of red lines and blue dots is present, implying that many small contigs from the assembly align to a specific region of the reference. This cluster could be due to repetitive sequences in the reference genome, or it may reflect a fragmented or poorly resolved region in the assembly.
+
+Furthermore, the MUMmer tool dnadiff was used for comparing the PacBio assembly to the reference genome. The dnadiff tool analyzes differences and similarities between the sequences and generates a report of the conclusions. 
+
+dnadiff was executed on the working node snowy on UPPMAX using the following command in the terminal: 
+`dnadiff -p pacbio_vs_E745 /home/mane9823/Genome-Analysis/analyses/DNA_analyses/02_genome_assembly/01_pacbio/assembly_results/pacbio_assembly.contigs.fasta /home/mane9823/Genome-Analysis/data/reference_data/reference_E745.fasta`
+
+The report pacbio_vs_E745.report can be found here:
+* [pacbio_vs_E745.report](https://github.com/majanettelbladt/Genome-Analysis/blob/main/analyses/DNA_analyses/02_genome_assembly/01_pacbio/mummer_output/pacbio_vs_E745.report)
