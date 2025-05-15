@@ -38,7 +38,9 @@ A QUAST Evaluation of the SPAdes hybrid assembly was performed in the same way a
 ### Comparison of quality between PacBio and hybrid assembly
 Overall, the hybrid assembly has acceptable quality. However, compared to the PacBio assembly, the hybrid assembly has more contigs with shorter contig lengths. The PacBio statistics suggest that the PacBio assembly is more continuous and less fragmented. As a result, the PacBio assembly will be used in further analyses. 
 
-## Assembly Evaluation using MUMmerplot (Extra Analysis)
+## Assembly Evaluation using MUMmerplot and MUMmer(Extra Analysis)
+
+### MUMmerplot evaluation
 As an additional evaluation, MUMmerplot aligned the PacBio assembly with a complete reference genome. The analysis provides an alignment dot-plot comparing the assemblies and helps to visually inspect how well the _de novo_ assembly aligns with a reference genome. 
 
 The reference genome used was downloaded from NCBI using the following commands:
@@ -56,6 +58,7 @@ In the plot above, two clear red diagonals are present, implying that two large 
 
 In the upper right corner of the plot, a cluster of red lines and blue dots is present, implying that many small contigs from the assembly align to a specific region of the reference. This cluster could be due to repetitive sequences in the reference genome, or it may reflect a fragmented or poorly resolved region in the assembly.
 
+### MUMmer evaluation
 Furthermore, the MUMmer tool dnadiff was used for comparing the PacBio assembly to the reference genome. The dnadiff tool analyzes differences and similarities between the sequences and generates a report of the conclusions. 
 
 dnadiff was executed on the working node snowy on UPPMAX using the following command in the terminal: 
@@ -63,3 +66,5 @@ dnadiff was executed on the working node snowy on UPPMAX using the following com
 
 The report pacbio_vs_E745.report can be found here:
 * [pacbio_vs_E745.report](https://github.com/majanettelbladt/Genome-Analysis/blob/main/analyses/DNA_analyses/02_genome_assembly/01_pacbio/mummer_output/pacbio_vs_E745.report)
+
+As seen in the MUMmer dnadiff report, the Canu assembly has a high coverage of the reference genome. Almost all assembled bases align with the reference, and the average identity is high (over 99.9%). A few structural differences were detected, including 2 relocations, 2 translocations, 484 indels, as well as 68 SNPs. These differences could be due to genetic variation between the samples, assembly errors, or biological factors such as mutations or plasmid variation.
