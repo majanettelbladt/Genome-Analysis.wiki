@@ -9,11 +9,9 @@ _Enterococcus Faecium_ is a gram-positive bacterium found in the human gastroint
 The result showed that 27.8% of the genes were expressed differently in serum compared to the rich medium. They identified 37 genes necessary for growth in human serum, specifically genes involved in nucleotide biosynthesis (_pyrK_2, pyrF, purD, purH_) and carbohydrate metabolism through the PTS system (_ptsL, manY_2, manZ_3_). 
 
 ## Aim
-This project aims to replicate and evaluate the essential analysis performed in Zhang et al.'s (2017) study using the same raw data sets but different bioinformatic tools. The goal is to compare the results of this project with those in the original article and analyse any differences. Additionally, the project aims to examine whether other analytical approaches lead to different insights into the gene expression patterns of _E. Faecium_ in human serum.  
+This project aims to replicate and evaluate the key parts of the analysis performed in Zhang et al.'s (2017) study using the same raw data sets but applying different bioinformatic tools. The focus will primarily be on genome assembly of the _E. Faecium _and the RNA-seq analysis, excluding the Tn-seq analysis that is a part of the original study. Since this project will not include the transposon sequencing (Tn-seq) analysis, it will not be possible to directly identify conditionally essential genes for growth in serum. Instead, the results will be limited to differential expression analysis, which may suggest gene activity patterns associated with growth in serum but cannot confirm their functional necessity.
 
-Other goals of the project include gaining experience with bioinformatic tools and methods for RNA-seq and Tn-seq, developing skills in data analysis of sequences, and learning how to structure, organise, and document a bioinformatics project.   
-
-The research questions addressed in this project remain the same as in the reference study, and the expected outcome is to reach the same conclusion regarding the necessary genes for _E. Faecium_ growth in human serum.
+The project aims to examine whether other analytical approaches lead to different insights into the gene expression patterns of _E. Faecium_ in human serum versus a rich growth medium. Other goals of the project include gaining experience with bioinformatic tools and methods for genome assembly and RNA-seq, developing skills in data analysis of sequences, and learning how to structure, organize, and document a bioinformatics project. 
 
 # Methods and software
 
@@ -34,8 +32,8 @@ The research questions addressed in this project remain the same as in the refer
 | DE Analysis   |    DESeq2    | <https://rdrr.io/bioc/DESeq2/man/>       |
 
 ## Workflow diagram
-<img src="https://private-user-images.githubusercontent.com/147269608/439872211-f3bf89d3-014c-479d-98c5-0af58be69eab.jpg?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3NDYxNzk0MTksIm5iZiI6MTc0NjE3OTExOSwicGF0aCI6Ii8xNDcyNjk2MDgvNDM5ODcyMjExLWYzYmY4OWQzLTAxNGMtNDc5ZC05OGM1LTBhZjU4YmU2OWVhYi5qcGc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjUwNTAyJTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI1MDUwMlQwOTQ1MTlaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT01Y2MwOWY3MTgzOTRkNTQzMjg5NTcwNTUwNTIxMzU4NTE3N2Q3ZDg5YTc1Y2EwZTFlYjcyZTUwY2Y1MTQ2OGU3JlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.MJJRUuatCodFJeCPZEKj4HE5a1gHkFYQ5KQdN2grHcw" width="900">
 
+<img src="https://private-user-images.githubusercontent.com/147269608/444571172-fb4facea-9cb1-486d-a4af-9ccb8d30ca60.jpg?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3NDc0MDM2MzEsIm5iZiI6MTc0NzQwMzMzMSwicGF0aCI6Ii8xNDcyNjk2MDgvNDQ0NTcxMTcyLWZiNGZhY2VhLTljYjEtNDg2ZC1hNGFmLTljY2I4ZDMwY2E2MC5qcGc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjUwNTE2JTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI1MDUxNlQxMzQ4NTFaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT1hNmMxNWVkZTYwYmNjNjc1NzFmOTQ4YTcwZWYzZWVjYTJmNjllMmNkODM5M2FhN2IzOTY3N2FmZGIxYzk5NTBiJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.leNgGOO1-l2Jzp8oRfAwAJnDnzYFG58LRn5xtEFNDDQ" width="900">
 
 **Figure 1.** The figure shows the workflow diagram for the analysis part of the project, created using Miro (https://miro.com)
 
@@ -81,7 +79,7 @@ Genome_Analysis/
 | 23/05|  GitHub Wiki|
 | 28/05|  Presentations|
 
-## Running times for analyses
+## Estimated running times for analyses
 | Analysis| Software| Running time |
 |----------|----------|----------|
 |Reads Quality Control|FastQC|10 min|
@@ -92,9 +90,7 @@ Genome_Analysis/
 |Assembly Evaluation|MUMmerplot|5 min (1 core)|
 |Annotation|Prokka|5 min (1 core)|
 |Aligner (paired-end reads)|BWA|30 min (1 core)|
-|Aligner (single reads)|BWA|15 min (1 core)|
 |Differential Expression (paired-end reads)|HTSeq|2-7h (1 core)|
-|Differential Expression (single reads)|HTSeq|10 min (1 core)|
 |Differential Expression |DESeq2 (R library)|Variable|
 
 
